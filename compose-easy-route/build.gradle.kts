@@ -57,4 +57,8 @@ dependencies {
     api(project(":compose-easy-route-core"))
 
     api(Dependencies.Compose.navigation)
+
+    testImplementation(Dependencies.Test.junit)
+    androidTestImplementation(Dependencies.Test.androidExtJunit)
+    androidTestImplementation(Dependencies.Test.androidEspresso)
 }
