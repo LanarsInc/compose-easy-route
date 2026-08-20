@@ -16,13 +16,13 @@ fun getParcelableArrayNavTypeTemplate(type: GenericType): String {
         import android.os.Parcelable
         import ${type.qualifiedName}
         
-        @Suppress("UNCHECKED_CAST")
+        @Suppress("UNCHECKED_CAST", "DEPRECATION")
         object ${type.simpleName}ArrayNavigationType : NavigationType<Array<${type.simpleName}>?>() {
         
             private val serializer = ParcelableNavTypeSerializer(${type.simpleName}::class.java)
 
             override fun get(bundle: Bundle, key: String): Array<${type.simpleName}>? {
-                return bundle.getParcelableArray(key) as Array<${type.simpleName}>?
+                return bundle.getParcelableArray(key).as${type.simpleName}Array()
             }
         
             override fun parseValue(value: String): Array<${type.simpleName}>? {
@@ -53,7 +53,17 @@ fun getParcelableArrayNavTypeTemplate(type: GenericType): String {
             }
         
             override fun get(navBackStackEntry: NavBackStackEntry, key: String): Array<${type.simpleName}>? {
-                return navBackStackEntry.arguments?.getParcelableArray(key) as Array<${type.simpleName}>?
+                return navBackStackEntry.arguments?.getParcelableArray(key).as${type.simpleName}Array()
+            }
+
+            /**
+             * A Parcel round trip erases the array's component type: Bundle.getParcelableArray
+             * always hands back a plain Parcelable[], so casting it to Array<${type.simpleName}>
+             * would throw ClassCastException. Copy element-wise into a real array instead.
+             */
+            private fun Array<out Parcelable>?.as${type.simpleName}Array(): Array<${type.simpleName}>? {
+                if (this == null) return null
+                return Array(size) { this[it] as ${type.simpleName} }
             }
         }
     """.trimIndent()
