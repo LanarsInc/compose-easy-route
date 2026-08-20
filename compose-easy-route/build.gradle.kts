@@ -1,8 +1,5 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     id(Dependencies.Plugins.androidLibrary)
-    id(Dependencies.Plugins.kotlinAndroid)
     id(Dependencies.Plugins.composeCompilerPlugin)
 }
 
@@ -12,7 +9,6 @@ android {
     defaultConfig {
         namespace = "com.lanars.compose_easy_route"
         minSdk = Config.minSdk
-        targetSdk = Config.targetSdk
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -41,15 +37,6 @@ android {
 
     buildFeatures {
         compose = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = Dependencies.Compose.compilerVersion
-    }
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 

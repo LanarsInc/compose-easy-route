@@ -248,8 +248,23 @@ fun FooPage(id: Int) {
 ## Android Studio not indexing generated files
 See KSP related [issue](https://github.com/google/ksp/issues/37).
 
-Fix: put this code inside `android` block.
-```gradle
+Recent KSP versions register their output directories themselves, so no workaround should be
+needed. If your IDE still fails to index the generated destinations, add the source directory
+explicitly.
+
+On AGP 9+ (`applicationVariants` was removed):
+```kotlin
+androidComponents {
+    onVariants { variant ->
+        variant.sources.kotlin?.addStaticSourceDirectory(
+            "build/generated/ksp/${variant.name}/kotlin"
+        )
+    }
+}
+```
+
+On AGP 8 and older, inside the `android` block:
+```kotlin
 applicationVariants.all {
     kotlin.sourceSets {
         getByName(name) {

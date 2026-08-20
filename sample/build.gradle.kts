@@ -1,11 +1,7 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
     id(Dependencies.Plugins.androidApplication)
-    id(Dependencies.Plugins.kotlinAndroid)
     id(Dependencies.Plugins.ksp)
     id(Dependencies.Plugins.kotlinParcelize)
-    id(Dependencies.Plugins.kotlinKapt)
     id(Dependencies.Plugins.hiltAndroid)
     id(Dependencies.Plugins.composeCompilerPlugin)
 }
@@ -14,7 +10,7 @@ android {
     compileSdk = Config.compileSdk
 
     defaultConfig {
-        namespace = "com.lanars.compose_easy_route"
+        namespace = "com.lanars.compose_easy_route.sample"
         applicationId = "com.lanars.compose_easy_route.sample"
         minSdk = Config.minSdk
         targetSdk = Config.targetSdk
@@ -43,27 +39,10 @@ android {
     buildFeatures {
         compose = true
     }
-    composeOptions {
-        kotlinCompilerExtensionVersion = Dependencies.Compose.compilerVersion
-    }
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
-    }
-
-    applicationVariants.all {
-        kotlin.sourceSets {
-            getByName(name) {
-                kotlin.srcDir("build/generated/ksp/$name/kotlin")
-            }
-        }
-    }
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
@@ -83,8 +62,8 @@ dependencies {
     implementation(Dependencies.Lifecycle.lifecycleKtx)
 
     implementation(Dependencies.Hilt.hiltAndroid)
-    kapt(Dependencies.Hilt.hiltCompiler)
-    kapt(Dependencies.Hilt.hiltAndroidCompiler)
+    ksp(Dependencies.Hilt.hiltCompiler)
+    ksp(Dependencies.Hilt.hiltAndroidCompiler)
     implementation(Dependencies.Hilt.navigationCompose)
 
     testImplementation(Dependencies.Test.junit)
