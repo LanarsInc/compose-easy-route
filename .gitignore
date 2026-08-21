@@ -7,6 +7,15 @@
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
+/.idea/.name
+/.idea/AndroidProjectSystem.xml
+/.idea/appInsightsSettings.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/git_toolbox_prj.xml
+/.idea/inspectionProfiles
+/.idea/kotlinc.xml
+/.idea/material_theme_project_new.xml
+/.idea/runConfigurations.xml
 .DS_Store
 /build
 /captures
