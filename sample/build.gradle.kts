@@ -64,7 +64,7 @@ dependencies {
     implementation(Dependencies.Hilt.hiltAndroid)
     ksp(Dependencies.Hilt.hiltCompiler)
     ksp(Dependencies.Hilt.hiltAndroidCompiler)
-    implementation(Dependencies.Hilt.navigationCompose)
+    implementation(Dependencies.Hilt.lifecycleViewModelCompose)
 
     testImplementation(Dependencies.Test.junit)
     androidTestImplementation(Dependencies.Test.androidExtJunit)

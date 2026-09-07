@@ -12,12 +12,6 @@ object Dependencies {
         const val activityCompose = "androidx.activity:activity-compose:1.13.0"
         const val navigation = "androidx.navigation:navigation-compose:2.9.8"
 
-        // androidx.compose.material:material-icons-core / -extended were deprecated in Compose
-        // Material 1.7 and are NO LONGER PUBLISHED: 1.7.8 is the final release, and
-        // androidx.compose.material:material stopped depending on material-icons-core.
-        // The artifact is API-frozen but still resolves and stays binary compatible with newer
-        // Compose, so it is pinned here deliberately. Replace with vector drawables (Material
-        // Symbols) if the pin ever stops resolving.
         const val materialIcons = "androidx.compose.material:material-icons-extended:1.7.8"
 
         const val uiTooling = "androidx.compose.ui:ui-tooling:$composeVersion"
@@ -33,10 +27,12 @@ object Dependencies {
 
     object Hilt {
         const val version = "2.60.1"
+        private const val androidxVersion = "1.4.0"
         const val hiltAndroid = "com.google.dagger:hilt-android:$version"
         const val hiltAndroidCompiler = "com.google.dagger:hilt-android-compiler:$version"
         const val hiltCompiler = "com.google.dagger:hilt-compiler:$version"
-        const val navigationCompose = "androidx.hilt:hilt-navigation-compose:1.4.0"
+        const val lifecycleViewModelCompose =
+            "androidx.hilt:hilt-lifecycle-viewmodel-compose:$androidxVersion"
     }
 
     object CodeGen {
