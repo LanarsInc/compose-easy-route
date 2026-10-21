@@ -56,11 +56,6 @@ fun getParcelableArrayNavTypeTemplate(type: GenericType): String {
                 return navBackStackEntry.arguments?.getParcelableArray(key).as${type.simpleName}Array()
             }
 
-            /**
-             * A Parcel round trip erases the array's component type: Bundle.getParcelableArray
-             * always hands back a plain Parcelable[], so casting it to Array<${type.simpleName}>
-             * would throw ClassCastException. Copy element-wise into a real array instead.
-             */
             private fun Array<out Parcelable>?.as${type.simpleName}Array(): Array<${type.simpleName}>? {
                 if (this == null) return null
                 return Array(size) { this[it] as ${type.simpleName} }

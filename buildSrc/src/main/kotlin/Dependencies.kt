@@ -53,13 +53,8 @@ object Dependencies {
         const val kotlinVersion = "2.4.10"
 
         const val ksp = "com.google.devtools.ksp"
-
-        // Since 2.3.0 KSP versions independently of Kotlin (no more <kotlin>-<ksp> suffix).
         const val kspVersion = "2.3.11"
 
-        // AGP 9 has built-in Kotlin support and pins KGP/KSP to the versions it ships with
-        // (KGP 2.2.10 / KSP 2.2.10-2.0.2). Putting newer ones on the root buildscript classpath
-        // is the supported way to override that.
         const val kotlinGradlePlugin =
             "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
         const val kspGradlePlugin =
