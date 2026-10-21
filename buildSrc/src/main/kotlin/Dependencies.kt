@@ -1,10 +1,10 @@
 object Dependencies {
     object Android {
-        const val coreKtx = "androidx.core:core-ktx:1.19.0"
+        const val coreKtx = "androidx.core:core-ktx:1.19.1"
     }
 
     object Compose {
-        const val composeVersion = "1.12.0"
+        const val composeVersion = "1.12.1"
 
         const val ui = "androidx.compose.ui:ui:$composeVersion"
         const val material = "androidx.compose.material:material:$composeVersion"
@@ -38,22 +38,22 @@ object Dependencies {
     object CodeGen {
         const val ksp = "com.google.devtools.ksp:symbol-processing-api:${Plugins.kspVersion}"
 
-        const val kotlinPoetVersion = "2.3.0"
+        const val kotlinPoetVersion = "2.4.0"
         const val kotlinPoet = "com.squareup:kotlinpoet:$kotlinPoetVersion"
         const val kotlinPoetKsp = "com.squareup:kotlinpoet-ksp:$kotlinPoetVersion"
     }
 
     object Plugins {
         const val androidApplication = "com.android.application"
-        const val androidApplicationVersion = "9.3.1"
+        const val androidApplicationVersion = "9.4.1"
 
         const val androidLibrary = "com.android.library"
-        const val androidLibraryVersion = "9.3.1"
+        const val androidLibraryVersion = "9.4.1"
 
-        const val kotlinVersion = "2.4.10"
+        const val kotlinVersion = "2.4.21"
 
         const val ksp = "com.google.devtools.ksp"
-        const val kspVersion = "2.3.11"
+        const val kspVersion = "2.3.12"
 
         const val kotlinGradlePlugin =
             "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
