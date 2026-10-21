@@ -10,7 +10,7 @@ object Dependencies {
         const val material = "androidx.compose.material:material:$composeVersion"
         const val preview = "androidx.compose.ui:ui-tooling-preview:$composeVersion"
         const val activityCompose = "androidx.activity:activity-compose:1.13.0"
-        const val navigation = "androidx.navigation:navigation-compose:2.9.8"
+        const val navigation = "androidx.navigation:navigation-compose:2.10.2"
 
         const val materialIcons = "androidx.compose.material:material-icons-extended:1.7.8"
 
