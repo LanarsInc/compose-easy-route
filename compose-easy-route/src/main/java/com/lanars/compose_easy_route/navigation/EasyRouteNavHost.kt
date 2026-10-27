@@ -1,9 +1,13 @@
 package com.lanars.compose_easy_route.navigation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
@@ -139,7 +143,9 @@ fun NavGraphBuilder.buildGraphs(
             val parentBackStackEntry = remember(backStackEntry) {
                 navController.getBackStackEntry(parentId)
             }
-            destination.Content(backStackEntry, parentBackStackEntry)
+            Box(modifier = Modifier.consumeInputUnlessResumed(backStackEntry.lifecycle)) {
+                destination.Content(backStackEntry, parentBackStackEntry)
+            }
         }
     }
 
@@ -152,3 +158,15 @@ fun NavGraphBuilder.buildGraphs(
         }
     }
 }
+
+private fun Modifier.consumeInputUnlessResumed(lifecycle: Lifecycle): Modifier =
+    pointerInput(lifecycle) {
+        awaitPointerEventScope {
+            while (true) {
+                val event = awaitPointerEvent(PointerEventPass.Initial)
+                if (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                    event.changes.forEach { it.consume() }
+                }
+            }
+        }
+    }
