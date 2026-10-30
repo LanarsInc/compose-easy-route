@@ -57,6 +57,7 @@ fun EasyRouteNavHost(
 
                     is NavigationCommand.PopCommand -> {
                         with(navController) {
+                            if (previousBackStackEntry == null) return@with
                             command.popOptions?.navigationResult?.let {
                                 previousBackStackEntry?.savedStateHandle?.set(it.key, it.value)
                             }
@@ -139,9 +140,11 @@ fun NavGraphBuilder.buildGraphs(
             arguments = destination.arguments,
             deepLinks = destination.deepLinks
         ) { backStackEntry ->
-            val parentId = backStackEntry.destination.parent!!.id
+            val parentId = backStackEntry.destination.parent?.id
             val parentBackStackEntry = remember(backStackEntry) {
-                navController.getBackStackEntry(parentId)
+                parentId
+                    ?.let { runCatching { navController.getBackStackEntry(it) }.getOrNull() }
+                    ?: backStackEntry
             }
             Box(modifier = Modifier.consumeInputUnlessResumed(backStackEntry.lifecycle)) {
                 destination.Content(backStackEntry, parentBackStackEntry)
