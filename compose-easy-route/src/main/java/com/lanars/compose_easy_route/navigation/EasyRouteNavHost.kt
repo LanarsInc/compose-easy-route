@@ -9,6 +9,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavController
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.NavHost
@@ -109,13 +110,16 @@ private fun getNavOptions(
 ): NavOptions {
     val builder = NavOptions.Builder()
     if (options.popUntilRoot) {
-        val previousEntry = navController.previousBackStackEntry
-        val destinationId = previousEntry?.destination?.id
-            ?: navController.graph.startDestinationId
+        val graph = navController.graph
+        val destinationId = if (options.isPopUpToInclusive()) {
+            graph.id
+        } else {
+            graph.findStartDestination().id
+        }
 
         builder.setPopUpTo(
             destinationId,
-            inclusive = options.isPopUpToInclusive(),
+            inclusive = false,
             saveState = options.shouldPopUpToSaveState()
         )
     } else {
