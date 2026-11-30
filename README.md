@@ -29,7 +29,7 @@ dependencies {
 ### Requirements
 - `minSdk` 24 or higher
 - `compileSdk` 37 or higher and Android Gradle Plugin 9.1.0 or higher (required by `navigation-compose` 2.10.2, which the library exposes as an `api` dependency)
-- Kotlin and KSP2: the library is built with Kotlin 2.4.21 and KSP 2.3.12, use the same or newer versions
+- Kotlin 2.2.10 or higher (the minimum Kotlin Gradle Plugin version for AGP 9) and KSP 2.3.12 or higher
 
 **NOTE:** Versions after 1.3.0 raise these requirements (1.3.0 used `minSdk` 21, Kotlin 1.7 and `navigation-compose` 2.5). Update your project before upgrading.
 

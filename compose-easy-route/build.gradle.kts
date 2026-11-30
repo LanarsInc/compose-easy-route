@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+
 plugins {
     id(Dependencies.Plugins.androidLibrary)
     id(Dependencies.Plugins.composeCompilerPlugin)
@@ -37,6 +39,14 @@ android {
 
     buildFeatures {
         compose = true
+    }
+}
+
+kotlin {
+    coreLibrariesVersion = Config.kotlinCoreLibrariesVersion
+    compilerOptions {
+        apiVersion.set(KotlinVersion.fromVersion(Config.kotlinLanguageVersion))
+        languageVersion.set(KotlinVersion.fromVersion(Config.kotlinLanguageVersion))
     }
 }
 

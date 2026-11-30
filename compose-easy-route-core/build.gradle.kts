@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+
 plugins {
     id(Dependencies.Plugins.javaLibrary)
     id(Dependencies.Plugins.kotlinJvm)
@@ -10,4 +12,9 @@ java {
 
 kotlin {
     jvmToolchain(17)
+    coreLibrariesVersion = Config.kotlinCoreLibrariesVersion
+    compilerOptions {
+        apiVersion.set(KotlinVersion.fromVersion(Config.kotlinLanguageVersion))
+        languageVersion.set(KotlinVersion.fromVersion(Config.kotlinLanguageVersion))
+    }
 }
