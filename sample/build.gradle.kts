@@ -1,16 +1,16 @@
 plugins {
     id(Dependencies.Plugins.androidApplication)
-    id(Dependencies.Plugins.kotlinAndroid)
-    id(Dependencies.Plugins.ksp) version Dependencies.Plugins.kspVersion
+    id(Dependencies.Plugins.ksp)
     id(Dependencies.Plugins.kotlinParcelize)
-    id(Dependencies.Plugins.kotlinKapt)
     id(Dependencies.Plugins.hiltAndroid)
+    id(Dependencies.Plugins.composeCompilerPlugin)
 }
 
 android {
     compileSdk = Config.compileSdk
 
     defaultConfig {
+        namespace = "com.lanars.compose_easy_route.sample"
         applicationId = "com.lanars.compose_easy_route.sample"
         minSdk = Config.minSdk
         targetSdk = Config.targetSdk
@@ -33,29 +33,15 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = "1.8"
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     buildFeatures {
         compose = true
     }
-    composeOptions {
-        kotlinCompilerExtensionVersion = Dependencies.Compose.compilerVersion
-    }
-    packagingOptions {
+    packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
-        }
-    }
-
-    applicationVariants.all {
-        kotlin.sourceSets {
-            getByName(name) {
-                kotlin.srcDir("build/generated/ksp/$name/kotlin")
-            }
         }
     }
 }
@@ -66,6 +52,7 @@ dependencies {
 
     implementation(Dependencies.Compose.ui)
     implementation(Dependencies.Compose.material)
+    implementation(Dependencies.Compose.materialIcons)
     implementation(Dependencies.Compose.activityCompose)
     debugImplementation(Dependencies.Compose.preview)
     debugImplementation(Dependencies.Compose.uiTooling)
@@ -75,8 +62,9 @@ dependencies {
     implementation(Dependencies.Lifecycle.lifecycleKtx)
 
     implementation(Dependencies.Hilt.hiltAndroid)
-    kapt(Dependencies.Hilt.hiltCompiler)
-    implementation(Dependencies.Hilt.navigationCompose)
+    ksp(Dependencies.Hilt.hiltCompiler)
+    ksp(Dependencies.Hilt.hiltAndroidCompiler)
+    implementation(Dependencies.Hilt.lifecycleViewModelCompose)
 
     testImplementation(Dependencies.Test.junit)
     androidTestImplementation(Dependencies.Test.androidExtJunit)

@@ -1,10 +1,15 @@
 package com.lanars.compose_easy_route.navigation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavController
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavOptions
 import androidx.navigation.compose.NavHost
@@ -50,14 +55,17 @@ fun EasyRouteNavHost(
                             }
                         }
                     }
+
                     is NavigationCommand.PopCommand -> {
                         with(navController) {
+                            if (previousBackStackEntry == null) return@with
                             command.popOptions?.navigationResult?.let {
                                 previousBackStackEntry?.savedStateHandle?.set(it.key, it.value)
                             }
                             popBackStack()
                         }
                     }
+
                     is NavigationCommand.PopUpToCommand -> {
                         with(navController) {
                             command.popOptions?.navigationResult?.let {
@@ -70,6 +78,7 @@ fun EasyRouteNavHost(
                             )
                         }
                     }
+
                     is NavigationCommand.SetResult<*> -> {
                         val backStackEntry = if (command.destination == null) {
                             navController.previousBackStackEntry
@@ -79,6 +88,7 @@ fun EasyRouteNavHost(
 
                         backStackEntry?.savedStateHandle?.set(command.key, command.value)
                     }
+
                     else -> throw UnsupportedOperationException("Could not handle command $command")
                 }
             }
@@ -100,9 +110,16 @@ private fun getNavOptions(
 ): NavOptions {
     val builder = NavOptions.Builder()
     if (options.popUntilRoot) {
+        val graph = navController.graph
+        val destinationId = if (options.isPopUpToInclusive()) {
+            graph.id
+        } else {
+            graph.findStartDestination().id
+        }
+
         builder.setPopUpTo(
-            navController.backQueue[1].destination.id,
-            inclusive = options.isPopUpToInclusive(),
+            destinationId,
+            inclusive = false,
             saveState = options.shouldPopUpToSaveState()
         )
     } else {
@@ -127,11 +144,15 @@ fun NavGraphBuilder.buildGraphs(
             arguments = destination.arguments,
             deepLinks = destination.deepLinks
         ) { backStackEntry ->
-            val parentId = backStackEntry.destination.parent!!.id
+            val parentId = backStackEntry.destination.parent?.id
             val parentBackStackEntry = remember(backStackEntry) {
-                navController.getBackStackEntry(parentId)
+                parentId
+                    ?.let { runCatching { navController.getBackStackEntry(it) }.getOrNull() }
+                    ?: backStackEntry
             }
-            destination.Content(backStackEntry, parentBackStackEntry)
+            Box(modifier = Modifier.consumeInputUnlessResumed(backStackEntry.lifecycle)) {
+                destination.Content(backStackEntry, parentBackStackEntry)
+            }
         }
     }
 
@@ -144,3 +165,15 @@ fun NavGraphBuilder.buildGraphs(
         }
     }
 }
+
+private fun Modifier.consumeInputUnlessResumed(lifecycle: Lifecycle): Modifier =
+    pointerInput(lifecycle) {
+        awaitPointerEventScope {
+            while (true) {
+                val event = awaitPointerEvent(PointerEventPass.Initial)
+                if (!lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                    event.changes.forEach { it.consume() }
+                }
+            }
+        }
+    }

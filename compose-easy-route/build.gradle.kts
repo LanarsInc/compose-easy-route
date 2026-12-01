@@ -1,6 +1,8 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
+
 plugins {
     id(Dependencies.Plugins.androidLibrary)
-    id(Dependencies.Plugins.kotlinAndroid)
+    id(Dependencies.Plugins.composeCompilerPlugin)
 }
 
 android {
@@ -9,7 +11,6 @@ android {
     defaultConfig {
         namespace = "com.lanars.compose_easy_route"
         minSdk = Config.minSdk
-        targetSdk = Config.targetSdk
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
@@ -32,18 +33,20 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = "1.8"
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     buildFeatures {
         compose = true
     }
-    composeOptions {
-        kotlinCompilerExtensionVersion = Dependencies.Compose.compilerVersion
+}
+
+kotlin {
+    coreLibrariesVersion = Config.kotlinCoreLibrariesVersion
+    compilerOptions {
+        apiVersion.set(KotlinVersion.fromVersion(Config.kotlinLanguageVersion))
+        languageVersion.set(KotlinVersion.fromVersion(Config.kotlinLanguageVersion))
     }
 }
 
@@ -51,4 +54,8 @@ dependencies {
     api(project(":compose-easy-route-core"))
 
     api(Dependencies.Compose.navigation)
+
+    testImplementation(Dependencies.Test.junit)
+    androidTestImplementation(Dependencies.Test.androidExtJunit)
+    androidTestImplementation(Dependencies.Test.androidEspresso)
 }

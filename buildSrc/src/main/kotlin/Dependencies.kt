@@ -1,18 +1,18 @@
 object Dependencies {
     object Android {
-        const val coreKtx = "androidx.core:core-ktx:1.8.0"
-        const val appcompat = "androidx.appcompat:appcompat:1.4.2"
+        const val coreKtx = "androidx.core:core-ktx:1.19.1"
     }
 
     object Compose {
-        const val composeVersion = "1.1.1"
-        const val compilerVersion = "1.2.0"
+        const val composeVersion = "1.12.1"
 
         const val ui = "androidx.compose.ui:ui:$composeVersion"
         const val material = "androidx.compose.material:material:$composeVersion"
         const val preview = "androidx.compose.ui:ui-tooling-preview:$composeVersion"
-        const val activityCompose = "androidx.activity:activity-compose:1.5.0"
-        const val navigation = "androidx.navigation:navigation-compose:2.5.0"
+        const val activityCompose = "androidx.activity:activity-compose:1.13.0"
+        const val navigation = "androidx.navigation:navigation-compose:2.10.2"
+
+        const val materialIcons = "androidx.compose.material:material-icons-extended:1.7.8"
 
         const val uiTooling = "androidx.compose.ui:ui-tooling:$composeVersion"
         const val uiTestManifest = "androidx.compose.ui:ui-test-manifest:$composeVersion"
@@ -21,37 +21,44 @@ object Dependencies {
     }
 
     object Lifecycle {
-        private const val version = "2.5.0"
+        private const val version = "2.11.0"
         const val lifecycleKtx = "androidx.lifecycle:lifecycle-runtime-ktx:$version"
     }
 
     object Hilt {
-        const val version = "2.42"
+        const val version = "2.60.1"
+        private const val androidxVersion = "1.4.0"
         const val hiltAndroid = "com.google.dagger:hilt-android:$version"
-        const val hiltCompiler = "com.google.dagger:hilt-android-compiler:$version"
-        const val navigationCompose = "androidx.hilt:hilt-navigation-compose:1.0.0"
+        const val hiltAndroidCompiler = "com.google.dagger:hilt-android-compiler:$version"
+        const val hiltCompiler = "com.google.dagger:hilt-compiler:$version"
+        const val lifecycleViewModelCompose =
+            "androidx.hilt:hilt-lifecycle-viewmodel-compose:$androidxVersion"
     }
 
     object CodeGen {
-        const val ksp = "com.google.devtools.ksp:symbol-processing-api:1.7.0-1.0.6"
+        const val ksp = "com.google.devtools.ksp:symbol-processing-api:${Plugins.kspVersion}"
 
-        const val kotlinPoetVersion = "1.12.0"
+        const val kotlinPoetVersion = "2.4.0"
         const val kotlinPoet = "com.squareup:kotlinpoet:$kotlinPoetVersion"
         const val kotlinPoetKsp = "com.squareup:kotlinpoet-ksp:$kotlinPoetVersion"
     }
 
     object Plugins {
         const val androidApplication = "com.android.application"
-        const val androidApplicationVersion = "7.2.2"
+        const val androidApplicationVersion = "9.4.1"
 
         const val androidLibrary = "com.android.library"
-        const val androidLibraryVersion = "7.2.2"
+        const val androidLibraryVersion = "9.4.1"
 
-        const val kotlinAndroid = "org.jetbrains.kotlin.android"
-        const val kotlinVersion = "1.7.0"
+        const val kotlinVersion = "2.4.21"
 
         const val ksp = "com.google.devtools.ksp"
-        const val kspVersion = "1.7.0-1.0.6"
+        const val kspVersion = "2.3.12"
+
+        const val kotlinGradlePlugin =
+            "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
+        const val kspGradlePlugin =
+            "com.google.devtools.ksp:symbol-processing-gradle-plugin:$kspVersion"
 
         const val javaLibrary = "java-library"
 
@@ -59,18 +66,19 @@ object Dependencies {
 
         const val kotlinParcelize = "kotlin-parcelize"
 
-        const val kotlinKapt = "kotlin-kapt"
-
         const val hiltAndroid = "dagger.hilt.android.plugin"
 
-        const val hiltAndroidGradlePlugin = "com.google.dagger:hilt-android-gradle-plugin:2.42"
+        const val hiltAndroidGradlePlugin =
+            "com.google.dagger:hilt-android-gradle-plugin:${Hilt.version}"
 
         const val mavenPublish = "maven-publish"
+
+        const val composeCompilerPlugin = "org.jetbrains.kotlin.plugin.compose"
     }
 
     object Test {
         const val junit = "junit:junit:4.13.2"
-        const val androidExtJunit = "androidx.test.ext:junit:1.1.3"
-        const val androidEspresso = "androidx.test.espresso:espresso-core:3.4.0"
+        const val androidExtJunit = "androidx.test.ext:junit:1.3.0"
+        const val androidEspresso = "androidx.test.espresso:espresso-core:3.7.0"
     }
 }

@@ -26,6 +26,13 @@ dependencies {
 }
 ```
 
+### Requirements
+- `minSdk` 24 or higher
+- `compileSdk` 37 or higher and Android Gradle Plugin 9.1.0 or higher (required by `navigation-compose` 2.10.2, which the library exposes as an `api` dependency)
+- Kotlin 2.2.10 or higher (the minimum Kotlin Gradle Plugin version for AGP 9) and KSP 2.3.12 or higher
+
+**NOTE:** Versions after 1.3.0 raise these requirements (1.3.0 used `minSdk` 21, Kotlin 1.7 and `navigation-compose` 2.5). Update your project before upgrading.
+
 ## Defining destinations
 To mark a Composable as a destination, use the `@Destination` annotation:
 ```kotlin
@@ -54,6 +61,8 @@ EasyRouteNavHost(
 ```
 **NOTE:** Destination can only be used as start if it doesn't have parameters, or has only optional parameters.
 
+**NOTE:** A destination ignores touch input while it is not in the `RESUMED` state (e.g. during enter and exit transitions), so a double tap can't send the same navigation command twice.
+
 ## Navigation
 ComposeEasyRoute navigation API is similar to original Compose Navigation's.
 #### Navigate to a destination
@@ -68,9 +77,11 @@ navigationManager.navigate(BarPageDestination(id = 42, name = "Name"))
 ```kotlin
 navigationManager.popBackStack()
 ```
+If there is no previous destination on the back stack, `popBackStack()` does nothing. Close the screen yourself in that case (e.g. call `finish()` on the activity).
+
 Pop up to specific destination:
 ```kotlin
-navigationManager.popBackStack(FooPageDestination)
+navigationManager.popBackStack(FooPageDestination, inclusive = false)
 ```
 #### Pop up to before navigating
 ```kotlin
@@ -78,10 +89,18 @@ navigationManager.navigate(FooPageDestination()) {
     popUpTo(BarPageDestination) { inclusive = true }
 }
 ```
-Pop the whole back stack
+Pop the whole back stack:
 ```kotlin
 navigationManager.navigate(FooPageDestination()) {
     popUntilRoot { inclusive = true }
+}
+```
+With `inclusive = true` every destination is popped before navigating. Without it, the start destination of the graph stays at the bottom of the back stack, which is the usual setup for bottom navigation:
+```kotlin
+navigationManager.navigate(BooksScreenDestination()) {
+    popUntilRoot { saveState = true }
+    launchSingleTop = true
+    restoreState = true
 }
 ```
 
@@ -131,22 +150,22 @@ On the screen to where you return the result, observe the result in this way:
 ```kotlin
 LaunchedEffect(true) {
     navigationManager.currentBackStackEntry?.collectResult<YourResultType?>(
-	key = "key",
-	initialValue = null
+        key = "key",
+        initialValue = null
     ) { result ->
-	// process the result
+        // process the result
     }
 }
 ```
-You can return the result not only to the previous screen, but to any destinnation in back stack.
+You can return the result not only to the previous screen, but to any destination in back stack.
 ```kotlin
 navigationManager.popBackStack(
     destination = FooPageDestination,
     inclusive = false
 ) {
     withResult(
-	key = "key",
-	value = value
+        key = "key",
+        value = value
     )
 }
 ```
@@ -176,7 +195,7 @@ fun FooPage() {
 }
 ```
 
-By default, all nested graphs are children of the root navigation graph. To define a nested graph as a child of another nested graph, use `parent` parameter of `@NavGraph` annotatioon:
+By default, all nested graphs are children of the root navigation graph. To define a nested graph as a child of another nested graph, use `parent` parameter of `@NavGraph` annotation:
 ```kotlin
 @NavGraph(
     route = "confirmation",
@@ -197,7 +216,7 @@ Sometimes you want to create another NavHost that is independent from main NavHo
 annotation class BottomNavigationGraph
 ```
 ```kotlin
-@BottomNavigationNavGraph
+@BottomNavigationGraph
 @Destination("books")
 @Composable
 fun BooksScreen() {
@@ -205,16 +224,16 @@ fun BooksScreen() {
 }
 ```
 ```kotlin
-val navigationManager = remember { NavigationManager() }
+val navigationManager = rememberNavigationManager()
 EasyRouteNavHost(
     navigationManager = navigationManager,
-    navGraph = NavGraphs.bottomNavigation, 
+    navGraph = NavGraphs.bottomNavigation,
     startDestination = BooksScreenDestination
 )
 ```
 
 ### Scoping ViewModel to navigation graph
-Sometimes its useful to scope ViewModel to a specific navigation graph. ComposeEasyRoute provides a way to do that by obtaining parent backstack entry in `Composable` through parameter of type `NavBackStackEntry`, annotated with `@ParentBackStackEntry`, and passing it to `viewModel()` function.
+Sometimes it's useful to scope ViewModel to a specific navigation graph. ComposeEasyRoute provides a way to do that by obtaining parent backstack entry in `Composable` through parameter of type `NavBackStackEntry`, annotated with `@ParentBackStackEntry`, and passing it to `viewModel()` function.
 ```kotlin
 @RegistrationNavGraph
 @Destination(name = "foo-page")
@@ -248,8 +267,23 @@ fun FooPage(id: Int) {
 ## Android Studio not indexing generated files
 See KSP related [issue](https://github.com/google/ksp/issues/37).
 
-Fix: put this code inside `android` block.
-```gradle
+Recent KSP versions register their output directories themselves, so no workaround should be
+needed. If your IDE still fails to index the generated destinations, add the source directory
+explicitly.
+
+On AGP 9+ (`applicationVariants` was removed):
+```kotlin
+androidComponents {
+    onVariants { variant ->
+        variant.sources.kotlin?.addStaticSourceDirectory(
+            "build/generated/ksp/${variant.name}/kotlin"
+        )
+    }
+}
+```
+
+On AGP 8 and older, inside the `android` block:
+```kotlin
 applicationVariants.all {
     kotlin.sourceSets {
         getByName(name) {
