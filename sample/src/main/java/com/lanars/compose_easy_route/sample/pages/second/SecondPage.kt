@@ -1,9 +1,11 @@
 package com.lanars.compose_easy_route.sample.pages.second
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination.Companion.hierarchy
 import com.lanars.compose_easy_route.BooksScreenDestination
 import com.lanars.compose_easy_route.NavGraphs
@@ -56,11 +58,12 @@ fun SecondPage(
                 }
             }
         }
-    ) {
+    ) { contentPadding ->
         EasyRouteNavHost(
             navigationManager = navigationManager,
             navGraph = NavGraphs.bottomNavigation,
-            startDestination = BooksScreenDestination
+            startDestination = BooksScreenDestination,
+            modifier = Modifier.padding(contentPadding)
         )
     }
 }
